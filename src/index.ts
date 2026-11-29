@@ -365,7 +365,7 @@ server.registerTool(
         base,
         head,
         repository: `${owner}/${repo}`,
-        status: comparison.status,
+        ...(typeof comparison.status === "string" ? { status: comparison.status } : {}),
         ahead_by: validCount(comparison.ahead_by),
         total_commits: totalCommits,
         files_changed: !fileStats || fileStats.truncated ? null : fileStats.total_files_changed ?? 0,
