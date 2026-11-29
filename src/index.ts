@@ -189,7 +189,7 @@ function isValidPullRequestNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
 }
 
-function isUsablePullRequestUrl(value: unknown): value is string {
+function isUsableHttpUrl(value: unknown): value is string {
   if (typeof value !== "string" || value.trim() !== value || value === "") return false;
   try {
     const url = new URL(value);
@@ -205,7 +205,7 @@ function isValidMergedPullRequest(value: unknown): value is GitHubPR {
   return isValidPullRequestNumber(pr.number) &&
     typeof pr.title === "string" &&
     pr.title.trim() !== "" &&
-    isUsablePullRequestUrl(pr.html_url) &&
+    isUsableHttpUrl(pr.html_url) &&
     typeof pr.merged_at === "string" &&
     pr.merged_at.trim() !== "";
 }
@@ -346,7 +346,7 @@ server.registerTool(
           author_email: commitAuthorEmail(commit),
           author_login: typeof commit.author?.login === "string" ? commit.author.login.trim() || null : null,
           committed_at: commitAuthorDate(commit),
-          commit_url: commit.html_url,
+          commit_url: isUsableHttpUrl(commit.html_url) ? commit.html_url : null,
           pr_number: prNumber,
           pr_title: prTitle,
           pr_labels: prLabels,
@@ -527,7 +527,7 @@ server.registerTool(
           message: firstLine,
           author: commitAuthorLogin(commit),
           committed_at: commitAuthorDate(commit),
-          commit_url: commit.html_url,
+          commit_url: isUsableHttpUrl(commit.html_url) ? commit.html_url : null,
           category,
           is_direct_commit: true,
         };

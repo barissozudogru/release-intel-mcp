@@ -238,6 +238,43 @@ test("release tools tolerate a malformed compare commit list", async () => {
   }
 });
 
+test("commit outputs normalize malformed commit URLs", async () => {
+  const transport = new StdioClientTransport({
+    command: process.execPath,
+    args: ["dist/index.js"],
+    stderr: "pipe",
+    env: {
+      ...process.env,
+      GITHUB_TOKEN: "malformed-commit-url-test-token",
+      NODE_OPTIONS: [
+        process.env.NODE_OPTIONS,
+        `--import=data:text/javascript,${encodeURIComponent("globalThis.fetch=async(url)=>String(url).includes('/compare/')?new Response(JSON.stringify({total_commits:1,commits:[{sha:'commit',commit:{message:'direct commit',author:null},author:null,html_url:'not-a-url'}],files:[],ahead_by:1,behind_by:0,status:'ahead'}),{status:200}):new Response(JSON.stringify([]),{status:200})")}`,
+      ].filter(Boolean).join(" "),
+    },
+  });
+  const client = new Client({ name: "malformed-commit-url-test", version: "1.0.0" });
+
+  try {
+    await client.connect(transport);
+    const result = await client.callTool({
+      name: "get_changes_between_refs",
+      arguments: { owner: "owner", repo: "repo", base: "v1", head: "v2" },
+    });
+    assert.equal(result.isError, undefined);
+    assert.equal(JSON.parse(result.content[0].text).commits[0].commit_url, null);
+
+    const pullRequests = await client.callTool({
+      name: "get_pull_requests_in_range",
+      arguments: { owner: "owner", repo: "repo", base: "v1", head: "v2" },
+    });
+    assert.equal(pullRequests.isError, undefined);
+    const data = JSON.parse(pullRequests.content[0].text);
+    assert.equal(data.categorized.other[0].commit_url, null);
+  } finally {
+    await client.close().catch(() => undefined);
+  }
+});
+
 test("release tools tolerate a malformed compare response", async () => {
   const transport = new StdioClientTransport({
     command: process.execPath,
