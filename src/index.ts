@@ -195,6 +195,8 @@ function isValidMergedPullRequest(value: unknown): value is GitHubPR {
   return isValidPullRequestNumber(pr.number) &&
     typeof pr.title === "string" &&
     pr.title.trim() !== "" &&
+    typeof pr.html_url === "string" &&
+    pr.html_url.trim() !== "" &&
     typeof pr.merged_at === "string" &&
     pr.merged_at.trim() !== "";
 }
