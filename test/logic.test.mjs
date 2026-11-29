@@ -112,6 +112,10 @@ test("extractLinkedIssues ignores issue-like numbers followed by a path separato
   assert.deepEqual(extractLinkedIssues("closes #123/extra and fixes owner/repo#45/details"), []);
 });
 
+test("extractLinkedIssues ignores adjacent issue references without a separator", () => {
+  assert.deepEqual(extractLinkedIssues("closes #123#456"), []);
+});
+
 test("extractLinkedIssues ignores issue-like numbers embedded in Unicode words", () => {
   assert.deepEqual(extractLinkedIssues("fixes #123éclair and resolves owner/repo#45東京"), []);
 });

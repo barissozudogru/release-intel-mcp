@@ -5,13 +5,13 @@
 export function extractLinkedIssues(body: string | null): number[] {
   if (typeof body !== "string" || !body) return [];
   const searchableBody = body.replace(/<!--[\s\S]*?(?:-->|$)/g, "");
-  const reference = String.raw`(?:[\w.-]+\/[\w.-]+)?#\d+(?![\p{L}\p{N}\p{M}_\/-])|https?:\/\/github\.com\/[^/]+\/[^/]+\/(?:issues|pull)\/\d+(?![\p{L}\p{N}\p{M}_-])(?:[\/?#][^\s,)]*)*`;
+  const reference = String.raw`(?:[\w.-]+\/[\w.-]+)?#\d+(?![\p{L}\p{N}\p{M}_\/#-])|https?:\/\/github\.com\/[^/]+\/[^/]+\/(?:issues|pull)\/\d+(?![\p{L}\p{N}\p{M}_-])(?:[\/?#][^\s,)]*)*`;
   const pattern = new RegExp(
     String.raw`(?<![\p{L}\p{N}\p{M}_-])(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)(?:\s+|:\s*)((?:${reference})(?:\s*(?:,\s*and|,|and)\s*(?:${reference}))*)`,
     "giu"
   );
   const referencePattern = new RegExp(
-    String.raw`(?:[\w.-]+\/[\w.-]+)?#(\d+)(?![\p{L}\p{N}\p{M}_\/-])|https?:\/\/github\.com\/[^/]+\/[^/]+\/(?:issues|pull)\/(\d+)(?![\p{L}\p{N}\p{M}_-])(?:[\/?#][^\s,)]*)*`,
+    String.raw`(?:[\w.-]+\/[\w.-]+)?#(\d+)(?![\p{L}\p{N}\p{M}_\/#-])|https?:\/\/github\.com\/[^/]+\/[^/]+\/(?:issues|pull)\/(\d+)(?![\p{L}\p{N}\p{M}_-])(?:[\/?#][^\s,)]*)*`,
     "giu"
   );
   const issues = new Set<number>();
