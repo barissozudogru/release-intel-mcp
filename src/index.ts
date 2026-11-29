@@ -189,15 +189,23 @@ function isValidPullRequestNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
 }
 
+function isUsablePullRequestUrl(value: unknown): value is string {
+  if (typeof value !== "string" || value.trim() !== value || value === "") return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 function isValidMergedPullRequest(value: unknown): value is GitHubPR {
   if (value === null || typeof value !== "object") return false;
   const pr = value as GitHubPR;
   return isValidPullRequestNumber(pr.number) &&
     typeof pr.title === "string" &&
     pr.title.trim() !== "" &&
-    typeof pr.html_url === "string" &&
-    pr.html_url.trim() === pr.html_url &&
-    pr.html_url !== "" &&
+    isUsablePullRequestUrl(pr.html_url) &&
     typeof pr.merged_at === "string" &&
     pr.merged_at.trim() !== "";
 }
