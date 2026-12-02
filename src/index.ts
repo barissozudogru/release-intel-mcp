@@ -217,7 +217,7 @@ function validCount(value: unknown): number | undefined {
 
 function isValidCommit(value: unknown): value is GitHubCommit {
   const sha = typeof value === "object" && value !== null ? (value as GitHubCommit).sha : undefined;
-  return typeof sha === "string" && sha.trim() === sha && sha.length > 0;
+  return typeof sha === "string" && sha.trim() === sha && sha.length > 0 && !/\s/.test(sha);
 }
 
 function contributorKey(login: string): string {
