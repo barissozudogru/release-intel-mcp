@@ -597,3 +597,26 @@ test("renderMarkdown includes chore and release pull request evidence", () => {
   assert.match(markdown, /### Release pull requests\n\n- \[#8\]\(https:\/\/example\.test\/8\) Release v2 by @bob/);
   assert.doesNotMatch(markdown, /No merged pull requests were associated/);
 });
+
+test("renderMarkdown keeps multiline pull request titles on one Markdown line", () => {
+  const data = {
+    repository: "owner/repo",
+    from_tag: "v1.0.0",
+    to_tag: "v2.0.0",
+    stats: {},
+    contributors: [],
+    breaking_changes: [],
+    features: [],
+    fixes: [
+      { number: 9, title: "First line\nSecond line", url: "https://example.test/9", author: "alice" },
+    ],
+    docs: [],
+    dependencies: [],
+    other: [],
+    all_commits: [],
+  };
+
+  const markdown = renderMarkdown(data);
+  assert.match(markdown, /- \[#9\]\(https:\/\/example\.test\/9\) First line Second line by @alice/);
+  assert.doesNotMatch(markdown, /^Second line by @alice$/m);
+});
