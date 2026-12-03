@@ -180,7 +180,7 @@ export function renderItems(title: string, items: ReleaseItem[]): string[] {
   return [
     `### ${title}`,
     "",
-    ...items.map((item) => `- [#${item.number}](${item.url}) ${item.title} by @${item.author}`),
+    ...items.map((item) => `- [#${item.number}](${item.url}) ${item.title.replace(/\r?\n|\r/g, " ")} by @${item.author}`),
     "",
   ];
 }
