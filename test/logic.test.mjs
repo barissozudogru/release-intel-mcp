@@ -186,6 +186,7 @@ test("categorizePRByLabels falls back to conventional commit prefixes", () => {
   assert.equal(categorizePRByLabels([], "feat!: drop legacy api"), "breaking");
   assert.equal(categorizePRByLabels([], "feat(auth)!: remove old login"), "breaking");
   assert.equal(categorizePRByLabels([], "BREAKING-CHANGE: remove old login"), "breaking");
+  assert.equal(categorizePRByLabels([], "perf: reduce startup time"), "feature");
 });
 
 test("categorizePRByLabels trims conventional commit prefixes", () => {
