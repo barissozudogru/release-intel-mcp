@@ -4,10 +4,11 @@ import type { ReleaseContext } from "./logic.js";
 
 const rawArgs = process.argv.slice(2);
 const helpRequested = rawArgs.includes("--help") || rawArgs.includes("-h");
-const jsonMode = rawArgs.includes("--json");
-const duplicateJsonFlag = rawArgs.filter((arg) => arg === "--json").length > 1;
+const jsonFlagCount = rawArgs.filter((arg) => arg === "--json").length;
+const jsonMode = rawArgs.length > 3 && jsonFlagCount > 0;
+const duplicateJsonFlag = jsonFlagCount > 1;
 const args = rawArgs.filter(
-  (arg) => arg !== "--json" && arg !== "--help" && arg !== "-h"
+  (arg) => (!jsonMode || arg !== "--json") && arg !== "--help" && arg !== "-h"
 );
 const [repository, fromRef, toRef] = args;
 
