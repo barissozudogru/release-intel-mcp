@@ -188,6 +188,11 @@ test("categorizePRByLabels falls back to conventional commit prefixes", () => {
   assert.equal(categorizePRByLabels([], "BREAKING-CHANGE: remove old login"), "breaking");
 });
 
+test("categorizePRByLabels recognizes dependency-scoped build commits", () => {
+  assert.equal(categorizePRByLabels([], "build(deps): bump zod"), "dependencies");
+  assert.equal(categorizePRByLabels([], "build(dependencies): bump zod"), "dependencies");
+});
+
 test("categorizePRByLabels trims conventional commit prefixes", () => {
   assert.equal(categorizePRByLabels([], "  feat: add login"), "feature");
 });

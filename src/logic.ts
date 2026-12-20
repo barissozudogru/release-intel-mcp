@@ -77,6 +77,7 @@ export function categorizePRByLabels(labels: string[], commitMessage = ""): stri
       return "release";
     }
     if (/^BREAKING[- ]CHANGE:/i.test(firstLine) || /^[\w-]+(?:\([^)]+\))?!:/.test(firstLine)) return "breaking";
+    if (/^build\((?:deps|dependencies)\):/i.test(firstLine)) return "dependencies";
     if (/^feat(?:ure)?[:(]/i.test(firstLine)) return "feature";
     if (/^fix(?:bug)?[:(]/i.test(firstLine)) return "fix";
     if (/^docs?[:(]/i.test(firstLine)) return "docs";
