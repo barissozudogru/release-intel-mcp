@@ -77,7 +77,8 @@ export function categorizePRByLabels(labels: string[], commitMessage = ""): stri
       return "release";
     }
     if (/^BREAKING[- ]CHANGE:/i.test(firstLine) || /^[\w-]+(?:\([^)]+\))?!:/.test(firstLine)) return "breaking";
-    if (/^(?:feat(?:ure)?|perf)[:(]/i.test(firstLine)) return "feature";
+    if (/^build\((?:deps|dependencies)\):/i.test(firstLine)) return "dependencies";
+    if (/^feat(?:ure)?[:(]/i.test(firstLine) || /^perf(?:\([^)]+\))?:/i.test(firstLine)) return "feature";
     if (/^fix(?:bug)?[:(]/i.test(firstLine)) return "fix";
     if (/^docs?[:(]/i.test(firstLine)) return "docs";
     if (/^(?:chore|ci|build|style|refactor)[:(]/i.test(firstLine)) return "chore";

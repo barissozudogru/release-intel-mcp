@@ -83,6 +83,27 @@ test("report rejects duplicate json flags", () => {
   assert.match(result.stderr, /Usage: release-intel-report/);
 });
 
+test("report accepts --json as a ref when it is not the trailing option", () => {
+  const env = {
+    ...process.env,
+    GITHUB_TOKEN: "json-ref-test-token",
+    NODE_OPTIONS: [
+      process.env.NODE_OPTIONS,
+      `--import=${encodeURI("data:text/javascript,globalThis.fetch=async()=>{throw new Error('FETCH_CALLED')}")}`,
+    ].filter(Boolean).join(" "),
+  };
+
+  const result = spawnSync(
+    process.execPath,
+    ["dist/report.js", "owner/repo", "--json", "v2"],
+    { encoding: "utf8", timeout: 3000, env }
+  );
+
+  assert.equal(result.status, 1);
+  assert.doesNotMatch(result.stderr, /Usage: release-intel-report/);
+  assert.match(result.stderr, /FETCH_CALLED/);
+});
+
 test("report rejects whitespace-only refs", () => {
   const result = spawnSync(
     process.execPath,
