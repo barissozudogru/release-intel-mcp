@@ -21,7 +21,8 @@ function firstText(content: unknown): string | undefined {
       "type" in item &&
       item.type === "text" &&
       "text" in item &&
-      typeof item.text === "string"
+      typeof item.text === "string" &&
+      item.text.length > 0
     ) {
       return item.text;
     }

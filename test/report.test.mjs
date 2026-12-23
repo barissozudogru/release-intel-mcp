@@ -1,6 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+
+test("report selects the first non-empty text content block", () => {
+  const source = readFileSync(new URL("../src/report.ts", import.meta.url), "utf8");
+  const match = source.match(/function firstText\(content: unknown\): string \| undefined \{[\s\S]*?\n\}/);
+  assert.ok(match, "firstText helper should exist");
+  const helper = match[0]
+    .replace("function firstText", "return function firstText")
+    .replace("content: unknown", "content")
+    .replace(": string | undefined", "");
+  const firstText = new Function(helper)();
+
+  assert.equal(firstText([{ type: "text", text: "" }, { type: "text", text: "report" }]), "report");
+});
 
 test("report rejects repository names with more than one path separator", () => {
   const result = spawnSync(
