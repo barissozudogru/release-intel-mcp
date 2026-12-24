@@ -6,6 +6,7 @@ import {
   summarizeBody,
   categorizePRByLabels,
   calculateFileStats,
+  fileStatsWarning,
   formatStat,
   renderMarkdown,
 } from "../dist/logic.js";
@@ -296,6 +297,14 @@ test("ordinary PRs are unaffected by the release rule", () => {
   assert.equal(categorizePRByLabels(["release-please-disabled"], "something"), "other");
   // "released" is not "release"
   assert.equal(categorizePRByLabels([], "docs: document released versions"), "docs");
+});
+
+test("fileStatsWarning says truncated statistics are omitted", () => {
+  const warning = fileStatsWarning(Array.from({ length: 300 }, () => ({})));
+  assert.equal(
+    warning,
+    "Warning: File comparison was truncated at 300 files due to GitHub API limits; file and line statistics are omitted."
+  );
 });
 
 test("calculateFileStats computes addition, deletion, and file counts when under the limit", () => {
