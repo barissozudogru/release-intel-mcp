@@ -14,6 +14,7 @@ test("report selects the first non-empty text content block", () => {
   const firstText = new Function(helper)();
 
   assert.equal(firstText([{ type: "text", text: "" }, { type: "text", text: "report" }]), "report");
+  assert.equal(firstText([{ type: "text", text: " \n\t" }, { type: "text", text: "report" }]), "report");
 });
 
 test("report rejects repository names with more than one path separator", () => {

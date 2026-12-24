@@ -22,7 +22,7 @@ function firstText(content: unknown): string | undefined {
       item.type === "text" &&
       "text" in item &&
       typeof item.text === "string" &&
-      item.text.length > 0
+      item.text.trim().length > 0
     ) {
       return item.text;
     }
