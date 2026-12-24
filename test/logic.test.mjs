@@ -626,3 +626,24 @@ test("renderMarkdown keeps multiline pull request titles on one Markdown line", 
   assert.match(markdown, /- \[#9\]\(https:\/\/example\.test\/9\) First line Second line by @alice/);
   assert.doesNotMatch(markdown, /^Second line by @alice$/m);
 });
+
+test("renderMarkdown keeps multiline commit messages on one Markdown line", () => {
+  const data = {
+    repository: "owner/repo",
+    from_tag: "v1.0.0",
+    to_tag: "v2.0.0",
+    stats: {},
+    contributors: [],
+    breaking_changes: [],
+    features: [],
+    fixes: [],
+    docs: [],
+    dependencies: [],
+    other: [],
+    all_commits: [{ sha: "abc123", message: "First line\nSecond line", author: "alice" }],
+  };
+
+  const markdown = renderMarkdown(data);
+  assert.match(markdown, /- `abc123` First line Second line by alice/);
+  assert.doesNotMatch(markdown, /^Second line by alice$/m);
+});

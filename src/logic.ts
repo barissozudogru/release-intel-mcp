@@ -228,7 +228,7 @@ export function renderMarkdown(data: ReleaseContext): string {
 
   lines.push("## Commit evidence", "");
   for (const commit of data.all_commits) {
-    lines.push(`- \`${commit.sha}\` ${commit.message} by ${commit.author}`);
+    lines.push(`- \`${commit.sha}\` ${commit.message.replace(/\r?\n|\r/g, " ")} by ${commit.author}`);
   }
   lines.push("");
 
